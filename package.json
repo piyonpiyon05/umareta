@@ -6,9 +6,13 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "typecheck": "pnpm -r --workspace-concurrency=2 run typecheck"
+    "typecheck": "pnpm -r --workspace-concurrency=2 run typecheck",
+    "test": "vitest run tests/integration && pnpm --filter @umareta/contracts test && pnpm --filter @umareta/server test",
+    "build": "esbuild apps/web/src/index.ts --bundle --platform=browser --format=esm --outfile=apps/web/dist/index.js && esbuild apps/server/src/index.ts --bundle --platform=node --format=esm --outfile=apps/server/dist/index.js"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "4.0.18",
+    "esbuild": "0.27.3"
   }
 }

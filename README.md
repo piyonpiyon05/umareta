@@ -73,3 +73,17 @@ pnpm --filter @umareta/server test
 組み込みPostgreSQL（PGlite）で空の一時DBに同じマイグレーションを適用します。Dockerと .env は不要で、開発用DBのデータには触れません。生存中の個体はプレイヤーごとに最大1体です。死亡時は died_at と cause を一緒に記録し、転生時は generation を増やします。
 
 SQLと適用順は apps/server/migrations 以下で管理します。既に適用したファイルは保持し、変更時は新しいSQLと meta/_journal.json のエントリを追加します。
+
+## CI
+
+main 宛てのプルリクエストと main への push で GitHub Actions が走ります。ローカルでは依存を導入した後、次の順に確認できます。
+
+~~~sh
+pnpm typecheck
+pnpm test
+pnpm build
+~~~
+
+Vitest で Web とサーバーの連携を確認し、続けて通信と組み込みDBのテストを実行します。CIではさらに一時的な PostgreSQL 17 にマイグレーションを適用し、同時生存の拒否と転生を検証します。CI用の接続値はジョブ内でのみ使います。
+
+ビルド対象は現在の Web・サーバーのエントリーモジュールです。出力先は apps/web/dist と apps/server/dist です。画面とサーバーの起動処理は今後の実装に含まれます。
