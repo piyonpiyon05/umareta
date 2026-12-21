@@ -1,0 +1,20 @@
+{
+  "name": "@umareta/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@umareta/contracts": "workspace:*",
+    "@umareta/rules": "workspace:*"
+  },
+  "dependenciesMeta": {
+    "@umareta/contracts": {
+      "injected": true
+    },
+    "@umareta/rules": {
+      "injected": true
+    }
+  }
+}
