@@ -1,0 +1,9 @@
+{
+  "name": "@umareta/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "exports": "./src/index.ts"
+}

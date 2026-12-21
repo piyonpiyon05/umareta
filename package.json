@@ -1,0 +1,14 @@
+{
+  "name": "umareta",
+  "private": true,
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --workspace-concurrency=2 run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -15,3 +15,29 @@
 ## 技術構成案
 
 Nuxt・Vue・TypeScriptで画面を構築し、PixiJSで生き物と背景を描きます。Node.jsとSocket.IOで世界を同期し、PostgreSQLに生涯と実績を記録する予定です。
+
+## 開発環境
+
+Node.js 22.14.0 と pnpm 10.12.4 で検証。ルートで次のコマンドを実行します。
+
+~~~sh
+pnpm install --frozen-lockfile
+pnpm typecheck
+~~~
+
+pnpm が未導入なら、Node.js 付属の Corepack が使える環境では各コマンドの pnpm を corepack pnpm に置き換えられます。現在は型検査まで実行できます。ゲームの起動コマンドは後続の開発で追加します。
+
+|場所|役割|
+|---|---|
+|apps/web|プレイヤーが選べる種族と画面側の処理|
+|apps/server|サーバーが受け付ける種族と世界の処理|
+|packages/contracts|共通の通信型|
+|packages/rules|共有するゲームルール|
+
+ルートの tsconfig.base.json で strict を有効化しています。Windows でシンボリックリンクが作れない環境も考慮し、共有パッケージを実体として配置します。共有ファイルを追加・置換したら pnpm install --force --frozen-lockfile で同期してください。
+
+## 開発資料
+
+[要件定義](docs/design/01-requirements.md) ・ [ゲーム仕様](docs/design/02-game.md) ・ [技術設計](docs/design/03-design.md) ・ [開発計画](docs/planning/backlog.md)
+
+main から作業ブランチを作り、変更後に pnpm typecheck を実行します。PRには対象Issue、確認手順、結果を記載します。画面案の画像は差し替えを考慮してローカルで管理しています。
