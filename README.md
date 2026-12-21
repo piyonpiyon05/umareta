@@ -47,3 +47,29 @@ main から作業ブランチを作り、変更後に pnpm typecheck を実行�
 `pnpm --filter @umareta/contracts test` で誕生、6種類の固有行動、応答のテストを実行します。Node.js の TypeScript 型除去機能を利用します。
 
 サーバーはセッションから取得した個体IDと種族を使って操作を検証します。挟む・菌糸を伸ばす操作には自分以外の対象IDが必要です。距離や生存状態はゲーム進行側で判定します。成功応答の cooldownUntil は UTC、待機中の retryAfterMs はミリ秒です。
+
+## ローカルの PostgreSQL 17
+
+Docker Compose v2 と上記の依存関係を用意し、リポジトリのルートで実行します。
+
+1. 初回だけ `.env.example` を `.env` にコピーします。PowerShell では `Copy-Item .env.example .env` を使います。既存の設定は上書きしないでください。
+2. `.env` の POSTGRES_PASSWORD に開発専用の値を設定します。5432 が使用中なら POSTGRES_PORT を変更します。
+3. 次の順で起動し、初期テーブルを登録します。
+
+~~~sh
+docker compose up -d --wait db
+pnpm --filter @umareta/server db:migrate
+docker compose exec db psql -U umareta -d umareta -c "\dt public.*"
+~~~
+
+接続先は 127.0.0.1、既定ポートは 5432、DB名とユーザー名は umareta です。players、sessions、lives の3テーブルを確認できます。処理済みのSQLは再実行時にスキップされます。停止は `docker compose down`。名前付きボリュームにデータが残るため、初期化後に .env だけを変更してもDBのパスワードは更新されません。
+
+### DBテスト
+
+~~~sh
+pnpm --filter @umareta/server test
+~~~
+
+組み込みPostgreSQL（PGlite）で空の一時DBに同じマイグレーションを適用します。Dockerと .env は不要で、開発用DBのデータには触れません。生存中の個体はプレイヤーごとに最大1体です。死亡時は died_at と cause を一緒に記録し、転生時は generation を増やします。
+
+SQLと適用順は apps/server/migrations 以下で管理します。既に適用したファイルは保持し、変更時は新しいSQLと meta/_journal.json のエントリを追加します。
