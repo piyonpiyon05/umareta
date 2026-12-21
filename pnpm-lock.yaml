@@ -41,7 +41,11 @@ importers:
       '@umareta/rules':
         injected: true
 
-  packages/contracts: {}
+  packages/contracts:
+    dependencies:
+      zod:
+        specifier: 4.1.12
+        version: 4.1.12
 
   packages/rules: {}
 
@@ -58,10 +62,17 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  zod@4.1.12:
+    resolution: {integrity: sha512-JInaHOamG8pt5+Ey8kGmdcAcg3OL9reK8ltczgHTAwNhMys/6ThXHityHxVV2p3fkw/c+MAvBHFVYHFZDmjMCQ==}
+
 snapshots:
 
-  '@umareta/contracts@file:packages/contracts': {}
+  '@umareta/contracts@file:packages/contracts':
+    dependencies:
+      zod: 4.1.12
 
   '@umareta/rules@file:packages/rules': {}
 
   typescript@5.9.3: {}
+
+  zod@4.1.12: {}
