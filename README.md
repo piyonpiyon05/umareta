@@ -41,3 +41,9 @@ pnpm が未導入なら、Node.js 付属の Corepack が使える環境では各
 [要件定義](docs/design/01-requirements.md) ・ [ゲーム仕様](docs/design/02-game.md) ・ [技術設計](docs/design/03-design.md) ・ [開発計画](docs/planning/backlog.md)
 
 main から作業ブランチを作り、変更後に pnpm typecheck を実行します。PRには対象Issue、確認手順、結果を記載します。画面案の画像は差し替えを考慮してローカルで管理しています。
+
+### 通信データの検証
+
+`pnpm --filter @umareta/contracts test` で誕生、6種類の固有行動、応答のテストを実行します。Node.js の TypeScript 型除去機能を利用します。
+
+サーバーはセッションから取得した個体IDと種族を使って操作を検証します。挟む・菌糸を伸ばす操作には自分以外の対象IDが必要です。距離や生存状態はゲーム進行側で判定します。成功応答の cooldownUntil は UTC、待機中の retryAfterMs はミリ秒です。
