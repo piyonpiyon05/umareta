@@ -3,18 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "db:migrate": "node --env-file=../../.env scripts/migrate.mjs",
+    "test": "node --test test/database.test.mjs"
   },
   "dependencies": {
     "@umareta/contracts": "workspace:*",
-    "@umareta/rules": "workspace:*"
+    "@umareta/rules": "workspace:*",
+    "drizzle-orm": "0.44.7",
+    "postgres": "3.4.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.14"
   },
   "dependenciesMeta": {
-    "@umareta/contracts": {
-      "injected": true
-    },
-    "@umareta/rules": {
-      "injected": true
-    }
+    "@umareta/contracts": { "injected": true },
+    "@umareta/rules": { "injected": true }
   }
 }
