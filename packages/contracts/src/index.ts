@@ -52,3 +52,16 @@ export const actionResponseSchema = z.union([
   }),
 ])
 export type ActionResponse = z.infer<typeof actionResponseSchema>
+
+export const sessionResponseSchema = z.strictObject({
+  playerId: z.uuid(),
+  nickname: z.string(),
+  serverTime: z.iso.datetime(),
+  report: z.null(),
+  life: z.discriminatedUnion('state', [
+    z.strictObject({ state: z.literal('unborn') }),
+    z.strictObject({ state: z.literal('alive'), id: lifeIdSchema, species: speciesSchema }),
+    z.strictObject({ state: z.literal('dead'), id: lifeIdSchema, species: speciesSchema, cause: z.string() }),
+  ]),
+})
+export type SessionResponse = z.infer<typeof sessionResponseSchema>

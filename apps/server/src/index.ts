@@ -7,3 +7,4 @@ export const parseBirth = (payload: unknown) => birthRequestSchema.safeParse(pay
 export function parseAction(life: { id: LifeId; species: Species }, payload: unknown) {
   return actionSchemaFor(life).safeParse(payload)
 }
+export { createApi } from './session.js'

@@ -5,7 +5,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "db:migrate": "node --env-file-if-exists=../../.env scripts/migrate.mjs",
-    "test": "node --test test/database.test.mjs"
+    "test": "node --test test/database.test.mjs",
+    "start": "node --env-file-if-exists=../../.env scripts/start.mjs"
   },
   "dependencies": {
     "@umareta/contracts": "workspace:*",
@@ -14,10 +15,15 @@
     "postgres": "3.4.7"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.3.14"
+    "@electric-sql/pglite": "0.3.14",
+    "@types/node": "22.15.30"
   },
   "dependenciesMeta": {
-    "@umareta/contracts": { "injected": true },
-    "@umareta/rules": { "injected": true }
+    "@umareta/contracts": {
+      "injected": true
+    },
+    "@umareta/rules": {
+      "injected": true
+    }
   }
 }
